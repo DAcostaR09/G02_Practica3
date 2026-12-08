@@ -1,0 +1,139 @@
+:root {
+    --tinta: #1c2733;
+    --papel: #f5f6f3;
+    --superficie: #ffffff;
+    --linea: #d8ddd9;
+    --azul: #1f4e79;
+    --pendiente: #a85f00;
+    --cancelado: #2d6a4f;
+    --apagado: #5b6770;
+}
+
+body {
+    background-color: var(--papel);
+    color: var(--tinta);
+    font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 1rem;
+    line-height: 1.55;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--azul);
+    outline-offset: 2px;
+}
+
+.barra {
+    background-color: var(--superficie);
+    border-bottom: 1px solid var(--linea);
+}
+
+.barra .marca {
+    color: var(--tinta);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.barra .enlace {
+    color: var(--apagado);
+    padding: 1rem 0.25rem;
+    margin-left: 1.25rem;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+}
+
+.barra .enlace:hover {
+    color: var(--tinta);
+}
+
+.barra .enlace.activo {
+    color: var(--azul);
+    border-bottom-color: var(--azul);
+}
+
+.encabezado h1 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.25rem;
+}
+
+.encabezado p {
+    color: var(--apagado);
+    max-width: 60ch;
+    margin-bottom: 0;
+}
+
+.tabla-compras {
+    background-color: var(--superficie);
+    border: 1px solid var(--linea);
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+}
+
+.tabla-compras table {
+    margin-bottom: 0;
+}
+
+.tabla-compras th {
+    font-weight: 600;
+    color: var(--apagado);
+    white-space: nowrap;
+}
+
+.cifra {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.saldo-celda {
+    min-width: 8.5rem;
+}
+
+.progreso {
+    height: 4px;
+    margin-top: 0.35rem;
+    background-color: var(--linea);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.progreso span {
+    display: block;
+    height: 100%;
+    background-color: var(--azul);
+}
+
+.estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+}
+
+.estado::before {
+    content: "";
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background-color: var(--apagado);
+}
+
+.estado.pendiente::before {
+    background-color: var(--pendiente);
+}
+
+.estado.cancelado::before {
+    background-color: var(--cancelado);
+}
+
+.aviso {
+    background-color: var(--superficie);
+    border: 1px solid var(--linea);
+    border-left: 4px solid var(--azul);
+    border-radius: 4px;
+    padding: 0.75rem 1rem;
+}

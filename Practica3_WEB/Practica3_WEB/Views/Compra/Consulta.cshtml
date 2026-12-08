@@ -1,0 +1,63 @@
+@model List<CompraResponseModel>
+
+@{
+    var pendientes = Model.Where(c => c.Estado == "Pendiente").ToList();
+    var saldoPendiente = pendientes.Sum(c => c.Saldo);
+}
+
+<div class="encabezado mb-4">
+    <h1>Consulta</h1>
+    @if (Model.Any())
+    {
+        <p>
+            @(pendientes.Count == 1 ? "1 compra pendiente" : pendientes.Count + " compras pendientes"),
+            con un saldo total de ₡@saldoPendiente.ToString("N2").
+        </p>
+    }
+</div>
+
+@if (!string.IsNullOrEmpty(ViewBag.Mensaje))
+{
+    <div class="aviso mb-4" role="alert">
+        @ViewBag.Mensaje
+    </div>
+}
+
+<div class="tabla-compras table-responsive">
+    <table class="table align-middle" id="tablaCompras">
+        <thead>
+            <tr>
+                <th>Código Compra</th>
+                <th>Descripción</th>
+                <th class="cifra">Precio</th>
+                <th class="cifra">Saldo</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var compra in Model)
+            {
+                var pagado = compra.Precio > 0 ? (int)Math.Round((compra.Precio - compra.Saldo) / compra.Precio * 100, 0) : 0;
+
+                <tr>
+                    <td>@compra.IdCompra</td>
+                    <td>@compra.Descripcion</td>
+                    <td class="cifra">₡@compra.Precio.ToString("N2")</td>
+                    <td class="cifra saldo-celda">
+                        ₡@compra.Saldo.ToString("N2")
+                        <div class="progreso" role="img" aria-label="Pagado: @pagado%">
+                            <span style="width: @(pagado)%"></span>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="estado @compra.Estado.ToLower()">@compra.Estado</span>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script src="~/js/consultarCompras.js" asp-append-version="true"></script>
+}
