@@ -88,3 +88,37 @@ BEGIN
 
 END
 GO
+
+CREATE PROCEDURE [dbo].[sp_RegistrarAbono]
+	@IdCompra int,
+	@Monto decimal(18, 2)
+AS
+BEGIN
+
+	SET NOCOUNT ON
+	SET XACT_ABORT ON
+
+	DECLARE @Registrado int
+
+	BEGIN TRANSACTION
+
+	UPDATE	dbo.Principal
+	SET		Saldo = Saldo - @Monto,
+			Estado = CASE WHEN Saldo - @Monto = 0 THEN N'Cancelado' ELSE N'Pendiente' END
+	WHERE	IdCompra = @IdCompra
+		AND	Estado = N'Pendiente'
+		AND	@Monto > 0
+		AND	Saldo >= @Monto
+
+	SET @Registrado = @@ROWCOUNT
+
+	IF @Registrado = 1
+		INSERT INTO dbo.Abonos (IdCompra, Monto)
+		VALUES (@IdCompra, @Monto)
+
+	COMMIT TRANSACTION
+
+	SELECT @Registrado AS Registrado
+
+END
+GO
