@@ -1,0 +1,51 @@
+﻿@model AbonoRequestModel
+
+<div class="encabezado mb-4">
+    <h1>Registro</h1>
+</div>
+
+@if (!string.IsNullOrEmpty(ViewBag.Mensaje))
+{
+    <div class="aviso mb-4" role="alert">
+        @ViewBag.Mensaje
+    </div>
+}
+
+<div class="row">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="tabla-compras">
+            <form id="formRegistro" asp-action="Registro" asp-controller="Compra" method="post">
+
+                <div class="mb-3">
+                    <label asp-for="IdCompra" class="form-label">Compra</label>
+                    <div class="d-flex gap-2">
+                        <select asp-for="IdCompra" asp-items="(List<SelectListItem>)ViewBag.Compras" class="form-select">
+                            <option value="">Seleccione una compra</option>
+                        </select>
+                        <a asp-action="Consulta" asp-controller="Compra" class="btn btn-outline-secondary">Consultar</a>
+                    </div>
+                    <span asp-validation-for="IdCompra" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label for="SaldoAnterior" class="form-label">Saldo Anterior</label>
+                    <input type="text" id="SaldoAnterior" class="form-control" readonly>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Monto" class="form-label">Abono</label>
+                    <input asp-for="Monto" type="number" step="0.01" class="form-control">
+                    <span asp-validation-for="Monto" class="text-danger small"></span>
+                </div>
+
+                <button type="submit" class="btn btn-dark w-100">Abonar</button>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/registroAbono.js" asp-append-version="true"></script>
+}

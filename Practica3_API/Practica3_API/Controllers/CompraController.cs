@@ -39,5 +39,23 @@ namespace Practica3_API.Controllers
 
             return Ok(response);
         }
+
+        [HttpPost]
+        [Route("RegistrarAbono")]
+        public IActionResult RegistrarAbono(AbonoRequestModel model)
+        {
+            using var context = new SqlConnection(_configuration.GetValue<string>("Variables:ConnectionString"));
+
+            var parameters = new DynamicParameters();
+            parameters.Add("@IdCompra", model.IdCompra);
+            parameters.Add("@Monto", model.Monto);
+
+            var response = context.QuerySingle<int>("sp_RegistrarAbono", parameters);
+
+            if (response <= 0)
+                return UnprocessableEntity(new ResponseApi { Mensaje = "No se registró el abono. Verifique que no supere el saldo de la compra" });
+
+            return Ok(new ResponseApi { Mensaje = "Se registró el abono correctamente" });
+        }
     }
 }

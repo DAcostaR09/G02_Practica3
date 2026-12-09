@@ -29,11 +29,16 @@
             <nav>
                 <a class="enlace d-inline-block @(controlador == "Compra" && accion == "Consulta" ? "activo" : "")"
                    asp-action="Consulta" asp-controller="Compra">Consulta</a>
+                <a class="enlace d-inline-block @(controlador == "Compra" && accion == "Registro" ? "activo" : "")"
+                   asp-action="Registro" asp-controller="Compra">Registro</a>
             </nav>
         </div>
     </header>
 
     <main class="container py-4">
+        <div class="encabezado mb-3">
+            <h1>Bienvenido al sistema de compras y abonos</h1>
+
         @RenderBody()
     </main>
 
